@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi propia isla para Claude Code en Windows, gratis — EMG</title>
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="Vi una app de pago que pone una isla con lo que hace Claude Code arriba de la pantalla. Me hice la mía con Electron y los hooks de Claude Code.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0c0e0a; --surface: #141611; --border: #20221c; --fg: #ebeae1; --muted: #b1b0a1;
+  --gold: #b2ae88; --gold-dim: #8d8b70; --gold-glow: #c9c5a4; --accent: #5e6342;
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif; --font-body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1rem; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav { position: sticky; top: 0; z-index: 20; background: rgba(20,22,17,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; }
+.nav-logo { text-decoration: none; }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
+.nav-back { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-back:hover { color: var(--gold); }
+article { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+.post-tag { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 24px; text-wrap: balance; }
+.post-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 48px; display: flex; gap: 16px; }
+.post-meta .sep { opacity: 0.4; }
+h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin: 48px 0 16px; border-top: 1px solid var(--border); padding-top: 32px; }
+p, li { color: var(--fg); }
+p { margin: 0 0 20px; }
+ul { padding-left: 20px; margin: 0 0 24px; }
+li { margin-bottom: 8px; }
+strong { color: var(--gold-glow); font-weight: 600; }
+code { background: var(--surface); padding: 2px 6px; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; }
+figure { margin: 32px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--border); background: #1b1d17; }
+figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+.structure-box { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; margin: 16px 0 32px; overflow-x: auto; }
+.structure-box pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+.structure-box .hl { color: var(--gold); }
+.alert-box { background: rgba(178,174,136,0.06); border-left: 3px solid var(--gold-dim); padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--muted); }
+.alert-box strong { display: block; color: var(--gold); margin-bottom: 4px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 32px; }
+.tag { background: rgba(94,99,66,0.2); border: 1px solid var(--accent); color: var(--gold); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; padding: 2px 7px; }
+footer { text-align: center; padding: 32px 24px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); max-width: 680px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="nav-brand">EMG</span></a>
+  <a href="../index.html#blog" class="nav-back">← Blog</a>
+</nav>
+
+<article>
+  <p class="post-tag">Herramientas · IA aplicada</p>
+  <h1>Mi propia isla para Claude Code en Windows, gratis</h1>
+  <div class="post-meta">
+    <span>Eloy Murillo Granado</span><span class="sep">·</span><span>Nov 2026</span><span class="sep">·</span><span>4 min</span>
+  </div>
+
+  <p>Una noche vi en redes una app de pago que pone una pequeña "isla" arriba de la pantalla, estilo iPhone, con lo que está haciendo Claude Code: en qué paso va, cuánto lleva y un botón para darle permiso sin volver a la terminal. Me gustó la idea. No me gustó pagar por algo que se apoya en una función que Claude Code ya trae: los <strong>hooks</strong>. Así que me hice la mía.</p>
+
+  <figure>
+    <img src="img/isla-permiso.png" alt="La isla desplegada pidiendo permiso para ejecutar npm test, con botones Permitir, Siempre, Denegar y En la terminal">
+    <figcaption>La isla pidiendo permiso para ejecutar los tests. Un clic y Claude sigue.</figcaption>
+  </figure>
+
+  <h2>Qué hace</h2>
+  <ul>
+    <li><strong>Progreso en vivo:</strong> proyecto, paso actual (pensando, leyendo, editando, ejecutando), cronómetro y el último mensaje de Claude.</li>
+    <li><strong>Permisos desde arriba:</strong> Permitir, Siempre, Denegar o "En la terminal" si prefiero verlo allí.</li>
+    <li><strong>Varias sesiones a la vez</strong>, con sonido y notificación de Windows cuando algo termina o me necesita.</li>
+    <li>Plegada ocupa una pastilla pequeña y deja pasar los clics; se despliega al pasar el ratón.</li>
+  </ul>
+  <div class="tags"><span class="tag">Electron</span><span class="tag">Node.js</span><span class="tag">Claude Code hooks</span><span class="tag">node:test</span></div>
+
+  <h2>Cómo funciona</h2>
+  <p>Claude Code ejecuta un pequeño script en cada evento (empieza una tarea, usa una herramienta, pide permiso, termina). Ese script le pasa un resumen a la isla por un servidor que solo escucha en mi propio PC.</p>
+  <div class="structure-box"><pre><span class="hl">Claude Code</span> ──hook──► 127.0.0.1 + token ──► <span class="hl">Isla</span> (Electron)
+            ◄──── permitir / denegar ──────────┘</pre></div>
+  <p>Los eventos informativos van en segundo plano, así que no frenan a Claude. Solo el de permisos espera a que yo pulse un botón.</p>
+
+  <h2>La parte delicada: los permisos</h2>
+  <p>Dar permisos desde una ventanita es cómodo, pero tenía que ser imposible que aprobara algo por error. Las reglas que me puse:</p>
+  <ul>
+    <li><strong>Nunca aprueba nada sola.</strong> Si no contesto, si cierro la isla o si algo falla, Claude Code vuelve a preguntarme en la terminal, como siempre.</li>
+    <li><strong>Nada sale de mi PC:</strong> servidor solo en local con un token que cambia en cada arranque.</li>
+    <li><strong>No viajan mis archivos:</strong> la isla recibe el nombre del archivo o el comando, nunca el contenido.</li>
+  </ul>
+  <div class="alert-box">
+    <strong>Lo que más me ha gustado</strong>
+    La app es pequeña, pero tiene 16 tests que cubren lo importante: que un evento que llega tarde no pise el estado, que el hook no decida nada si la isla está cerrada y que instalarla y quitarla deje mi configuración de Claude Code igual que estaba.
+  </div>
+
+  <h2>Lo siguiente</h2>
+  <p>Atajos de teclado para permitir o denegar, saltar a la terminal de cada sesión con un clic, soporte para Codex y un instalador para que arranque con Windows sin abrir la consola.</p>
+  <p>El código está por ahora en un repositorio privado.</p>
+</article>
+
+<footer>© 2026 Eloy Murillo Granado · Sevilla</footer>
+
+</body>
+</html>

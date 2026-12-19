@@ -1,0 +1,233 @@
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buscar bar en Sevilla: cómo uso datos para no comprar un error — EMG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="Criterios, fuentes de datos y el dashboard que construí para filtrar locales hosteleros en Sevilla antes de invertir.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:        #0c0e0a;
+  --surface:   #141611;
+  --border:    #20221c;
+  --fg:        #ebeae1;
+  --muted:     #b1b0a1;
+  --gold:      #b2ae88;
+  --gold-dim:  #8d8b70;
+  --gold-glow: #c9c5a4;
+  --accent:    #5e6342;
+  --code-bg:   #141611;
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif;
+  --font-body:    'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: rgba(20,22,17,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px max(24px, env(safe-area-inset-left, 16px));
+  gap: 16px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 21;
+  background: rgba(20,22,17,0.92);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
+.nav-back { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-back:hover { color: var(--gold); }
+
+article {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 64px 24px 80px;
+}
+.post-tag { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 16px; }
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  color: var(--fg);
+  text-wrap: balance;
+}
+.post-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 48px; display: flex; gap: 16px; align-items: center; }
+.post-meta .sep { opacity: 0.4; }
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 48px 0 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+p { margin: 0 0 20px; color: var(--fg); }
+strong { color: var(--gold-glow); font-weight: 600; }
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+.criteria-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+.criteria-card .label { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 8px; }
+.criteria-card .value { font-size: 1.5rem; font-weight: 600; color: var(--gold); font-family: var(--font-display); }
+.criteria-card .desc { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.checklist { list-style: none; padding: 0; margin: 0 0 24px; }
+.checklist li { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; font-size: 0.93rem; }
+.checklist li:last-child { border-bottom: none; }
+.check-icon { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+.alert-box {
+  background: rgba(178, 174, 136, 0.06);
+  border-left: 3px solid var(--gold-dim);
+  padding: 16px 20px;
+  margin: 24px 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.alert-box strong { display: block; color: var(--gold); margin-bottom: 4px; }
+.tag { display: inline-block; background: rgba(94,99,66,0.25); border: 1px solid var(--accent); color: var(--gold); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; padding: 3px 8px; margin: 2px; letter-spacing: 0.04em; }
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  max-width: 680px;
+  margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <span class="nav-brand">EMG</span>
+  </a>
+  <a href="../index.html#blog" class="nav-back">← Blog</a>
+</nav>
+
+<article>
+  <p class="post-tag">Hostelería · Inversión · Datos</p>
+  <h1>Buscar bar en Sevilla: cómo uso datos para no comprar un error</h1>
+  <div class="post-meta">
+    <span>Eloy Murillo Granado</span>
+    <span class="sep">·</span>
+    <span>Nov 2026</span>
+    <span class="sep">·</span>
+    <span>8 min</span>
+  </div>
+
+  <p>Hay una frase que se repite mucho en hostelería: <strong>"el local lo es todo"</strong>. No es que el producto no importe, es que un buen producto en el sitio equivocado muere igual. Antes de invertir en un local, necesito entender qué estoy comprando más allá del precio del traspaso.</p>
+
+  <p>Este post documenta el proceso que estoy siguiendo: qué datos busco, cómo los organizo y qué criterios me llevan a descartar o investigar más un local.</p>
+
+  <h2>Por qué un bar en concreto</h2>
+
+  <p>El objetivo no es montarme un negocio de hostelería al uso. Lo que me interesa es un formato de <strong>bar de barrio con cocina sencilla</strong>, con opción de desayunos, tapas al mediodía y posibilidad de terraza. Sevilla tiene una cultura hostelera muy arraigada, pero también tiene muchos locales con números que no cuadran.</p>
+
+  <p>La ventaja que quiero aprovechar es combinar gestión eficiente con tecnología: tpv moderno, gestión de stock, automatizaciones con n8n para pedidos y alertas. No es innovar, es evitar los errores más comunes por falta de control.</p>
+
+  <h2>Criterios de filtro: lo que miro primero</h2>
+
+  <div class="criteria-grid">
+    <div class="criteria-card">
+      <div class="label">Traspaso máximo</div>
+      <div class="value">25.000 €</div>
+      <div class="desc">Por encima de esto, la recuperación es demasiado lenta para el riesgo</div>
+    </div>
+    <div class="criteria-card">
+      <div class="label">Superficie mínima</div>
+      <div class="value">60 m²</div>
+      <div class="desc">Necesito espacio para barra, cocina mínima y al menos 8–10 mesas</div>
+    </div>
+    <div class="criteria-card">
+      <div class="label">Alquiler máximo</div>
+      <div class="value">1.200 €/mes</div>
+      <div class="desc">Con ese techo el punto de equilibrio es alcanzable en 12–18 meses</div>
+    </div>
+    <div class="criteria-card">
+      <div class="label">Antigüedad mínima licencia</div>
+      <div class="value">5 años</div>
+      <div class="desc">Licencias nuevas tienen restricciones en muchas zonas de Sevilla</div>
+    </div>
+  </div>
+
+  <h2>Qué miro sobre el local</h2>
+
+  <ul class="checklist">
+    <li><span class="check-icon">◆</span><span><strong>Licencia de actividad vigente:</strong> fundamental. Sin licencia previa no hay traspaso, hay obra. Costes y plazos desconocidos.</span></li>
+    <li><span class="check-icon">◆</span><span><strong>Extractores y cocina:</strong> si no tiene extractor homologado, instalarlo es caro. Si la campana existente no cumple normativa, igual.</span></li>
+    <li><span class="check-icon">◆</span><span><strong>Historial de Google Maps:</strong> reseñas antiguas dicen cómo funcionaba antes. Un local con 2 estrellas no siempre es culpa de la gestión anterior — a veces es el emplazamiento.</span></li>
+    <li><span class="check-icon">◆</span><span><strong>Flujo peatonal y horario:</strong> a qué hora hay gente, de qué perfil y si hay competencia directa en 200 m.</span></li>
+    <li><span class="check-icon">◆</span><span><strong>Motivo del traspaso:</strong> si el propietario se va "por jubilación" después de 8 años, diferente que si lleva 6 meses.</span></li>
+  </ul>
+
+  <div class="alert-box">
+    <strong>Lo que no dice el precio del traspaso</strong>
+    El precio nunca incluye el coste de ponerse al día: arreglos menores, pintura, menaje, TPV, web, materiales de apertura. Mi estimación mínima adicional: 6.000–10.000 € para empezar sin improvisaciones.
+  </div>
+
+  <h2>El dashboard de búsqueda</h2>
+
+  <p>Para no perder locales de vista ni duplicar trabajo, construí un pequeño dashboard que agrega los locales que voy encontrando. Cada ficha tiene: fuente (Idealista, Fotocasa, contacto directo), precio traspaso, alquiler mensual, metros, zona, estado y mis notas.</p>
+
+  <p>El dashboard calcula automáticamente el <strong>ratio alquiler/traspaso</strong> y el <strong>break-even estimado</strong> con supuestos conservadores (35 servicios/día, ticket medio 8 €, margen del 65%). No son números definitivos, son filtros rápidos para decidir si vale la pena visitar o no.</p>
+
+  <p>Tecnología usada: HTML/JS puro, datos en JSON local. No necesito más. Si el proyecto avanza, lo conecto a n8n para alertas automáticas cuando aparezca algo nuevo en los portales.</p>
+
+  <p>
+    <span class="tag">Hostelería</span>
+    <span class="tag">Sevilla</span>
+    <span class="tag">Inversión</span>
+    <span class="tag">n8n</span>
+    <span class="tag">Dashboard</span>
+  </p>
+
+  <h2>Estado actual</h2>
+
+  <p>He visitado 3 locales. Dos descartados en primera visita (uno por extractor imposible de legalizar, otro por alquiler de 1.800 €/mes que el dueño no movió). El tercero está en análisis: buena zona, licencia de 2019, traspaso en 18.000 €, alquiler 980 €/mes.</p>
+
+  <p>La decisión final depende de ver los números del negocio anterior —consumos, volumen de caja— y de una segunda visita en hora punta. Documentaré el proceso aquí si llega a algo concreto.</p>
+</article>
+
+<footer>
+  © 2026 Eloy Murillo Granado · Sevilla
+</footer>
+
+</body>
+</html>

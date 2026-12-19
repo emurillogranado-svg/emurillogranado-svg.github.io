@@ -1,0 +1,205 @@
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 apps, 5 semanas: por qué construir en lugar de planear — EMG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="El monorepo donde estoy construyendo 5 MVPs en paralelo: Flujoteca, Comiditas, Papá Tardeo, Cinegética y VRHINO.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:        #0c0e0a;
+  --surface:   #141611;
+  --border:    #20221c;
+  --fg:        #ebeae1;
+  --muted:     #b1b0a1;
+  --gold:      #b2ae88;
+  --gold-dim:  #8d8b70;
+  --gold-glow: #c9c5a4;
+  --accent:    #5e6342;
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif;
+  --font-body:    'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: rgba(20,22,17,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px max(24px, env(safe-area-inset-left, 16px));
+  gap: 16px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 21;
+  background: rgba(20,22,17,0.92);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
+.nav-back { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-back:hover { color: var(--gold); }
+article { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+.post-tag { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 24px; color: var(--fg); text-wrap: balance; }
+.post-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 48px; display: flex; gap: 16px; align-items: center; }
+.post-meta .sep { opacity: 0.4; }
+h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin: 48px 0 16px; border-top: 1px solid var(--border); padding-top: 32px; }
+p { margin: 0 0 20px; color: var(--fg); }
+strong { color: var(--gold-glow); font-weight: 600; }
+
+.apps-grid { display: grid; gap: 16px; margin: 24px 0 32px; }
+.app-card { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.app-number { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--border); line-height: 1; padding-top: 4px; }
+.app-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.app-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+.app-stack { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { display: inline-block; background: rgba(94,99,66,0.2); border: 1px solid var(--accent); color: var(--gold); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; padding: 2px 7px; letter-spacing: 0.04em; }
+.status-badge { display: inline-block; font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; padding: 2px 8px; letter-spacing: 0.06em; text-transform: uppercase; margin-left: 8px; }
+.status-wip { background: rgba(178,174,136,0.1); border: 1px solid var(--gold-dim); color: var(--gold-dim); }
+.status-done { background: rgba(94,99,66,0.2); border: 1px solid var(--accent); color: var(--gold); }
+.status-pending { background: rgba(40,40,40,0.4); border: 1px solid #333; color: var(--muted); }
+
+.structure-box { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; margin: 16px 0 32px; }
+.structure-box pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--muted); line-height: 1.8; }
+.structure-box pre .hl { color: var(--gold); }
+
+.alert-box { background: rgba(178,174,136,0.06); border-left: 3px solid var(--gold-dim); padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--muted); }
+.alert-box strong { display: block; color: var(--gold); margin-bottom: 4px; }
+
+footer { text-align: center; padding: 32px 24px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); max-width: 680px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <span class="nav-brand">EMG</span>
+  </a>
+  <a href="../index.html#blog" class="nav-back">← Blog</a>
+</nav>
+
+<article>
+  <p class="post-tag">Producto · Desarrollo · MVPs</p>
+  <h1>5 apps, 5 semanas: por qué construir en lugar de planear</h1>
+  <div class="post-meta">
+    <span>Eloy Murillo Granado</span>
+    <span class="sep">·</span>
+    <span>Nov 2026</span>
+    <span class="sep">·</span>
+    <span>6 min</span>
+  </div>
+
+  <p>Tenía cinco ideas de producto que llevaban demasiado tiempo en notas y demasiado poco tiempo en código. La trampa del "primero termino el plan" es que el plan nunca termina. Así que decidí meterlas todas en un monorepo y construirlas en paralelo, priorizando demo sobre documentación.</p>
+
+  <p>Este post explica el razonamiento, la estructura y el estado actual de cada una.</p>
+
+  <h2>Por qué un monorepo</h2>
+
+  <p>La alternativa era cinco repos separados con cinco configuraciones diferentes, cinco veces el mismo boilerplate y cinco veces la fricción de empezar. Un monorepo con <strong>workspace de npm</strong> resuelve eso: dependencias compartidas, scripts comunes, y puedo mover código entre proyectos sin ceremonias.</p>
+
+  <p>La desventaja es que todo convive. Un error de configuración puede romper varias apps a la vez. Aceptable para MVPs en los que el objetivo es velocidad, no producción robusta.</p>
+
+  <div class="structure-box">
+    <pre><span class="hl">5apps/</span>
+├── package.json          <span style="color:#555">← workspace root</span>
+├── apps/
+│   ├── <span class="hl">flujoteca/</span>        React · Gestión de caja
+│   ├── <span class="hl">comiditas/</span>        React · Menú infantil
+│   ├── <span class="hl">papa-tardeo/</span>      React Native · Pedidos mesa
+│   ├── <span class="hl">cinegetica/</span>       HTML/PHP · Web corporativa
+│   └── <span class="hl">vrhino/</span>          React + Three.js · VR industrial
+├── packages/
+│   └── ui/               <span style="color:#555">← componentes compartidos (futuro)</span>
+└── informes/             <span style="color:#555">← análisis y notas</span></pre>
+  </div>
+
+  <h2>Las cinco apps</h2>
+
+  <div class="apps-grid">
+    <div class="app-card">
+      <div class="app-number">01</div>
+      <div>
+        <div class="app-name">Flujoteca <span class="status-badge status-wip">En curso</span></div>
+        <div class="app-desc">Gestión de caja y flujos de dinero para autónomos y pequeños negocios. Sin banco, sin SaaS caro. Solo: entró, salió, queda.</div>
+        <div class="app-stack"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">SQLite</span><span class="tag">n8n</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-number">02</div>
+      <div>
+        <div class="app-name">Comiditas <span class="status-badge status-pending">Pendiente</span></div>
+        <div class="app-desc">Menú semanal infantil con recetas adaptadas por edad, lista de la compra automática y sustituciones por alergia.</div>
+        <div class="app-stack"><span class="tag">React</span><span class="tag">OpenAI</span><span class="tag">n8n</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-number">03</div>
+      <div>
+        <div class="app-name">Papá Tardeo <span class="status-badge status-pending">Pendiente</span></div>
+        <div class="app-desc">App para que los niños pidan tapas desde la mesa con un iPad. El padre aprueba cada pedido desde el móvil en tiempo real.</div>
+        <div class="app-stack"><span class="tag">React Native</span><span class="tag">Firebase</span><span class="tag">n8n</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-number">04</div>
+      <div>
+        <div class="app-name">Cinegética Danone <span class="status-badge status-done">Base lista</span></div>
+        <div class="app-desc">Plataforma web cinegética para Danone. Catálogo de productos, formularios de contacto y tracking de usuarios por zona.</div>
+        <div class="app-stack"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-number">05</div>
+      <div>
+        <div class="app-name">VRHINO <span class="status-badge status-wip">En curso</span></div>
+        <div class="app-desc">Plataforma VR para formación industrial. Simulación de entornos de trabajo con evaluación de seguridad y trazabilidad.</div>
+        <div class="app-stack"><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">WebXR</span><span class="tag">n8n</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>El criterio de priorización</h2>
+
+  <p>No todas las apps tienen el mismo potencial ni el mismo nivel de complejidad. El criterio que uso es simple: <strong>¿hay alguien que lo pagaría mañana si funcionase?</strong></p>
+
+  <p>Flujoteca sí, porque el problema es real y tengo personas concretas que lo tienen. VRHINO sí, porque hay una oportunidad de contrato industrial detrás. Las otras tres son más experimentales: las construyo porque me interesan o porque el mercado podría ser grande, pero no hay urgencia inmediata.</p>
+
+  <div class="alert-box">
+    <strong>Lo que aprendí del monorepo</strong>
+    La mayor ventaja no es técnica, es mental. Ver las cinco apps en el mismo sitio obliga a ser honesto sobre qué avanza y qué está estancado. No hay manera de ignorar que Comiditas lleva tres semanas sin un solo commit.
+  </div>
+
+  <h2>Próximos pasos</h2>
+
+  <p>El objetivo inmediato es tener una demo funcional de Flujoteca: alta de movimientos, balance en tiempo real y exportación básica. Después VRHINO, donde el trabajo ya está más avanzado y la oportunidad es más clara.</p>
+
+  <p>El repo es privado por ahora en <code style="background:var(--surface);padding:2px 6px;font-size:0.85rem">github.com/emurillogranado-svg/5apps</code>, pero la intención es abrir las partes que no tienen dependencia de negocio.</p>
+</article>
+
+<footer>
+  © 2026 Eloy Murillo Granado · Sevilla
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De app a libro: el Cuaderno de tu pastora, también en papel — EMG</title>
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="Convertí mi app de trucos para perros en un libro para Amazon: del código de la app al manuscrito, la maqueta de 6 × 9 pulgadas y la portada con lomo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0c0e0a; --surface: #141611; --border: #20221c; --fg: #ebeae1; --muted: #b1b0a1;
+  --gold: #b2ae88; --gold-dim: #8d8b70; --gold-glow: #c9c5a4; --accent: #5e6342;
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif; --font-body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1rem; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav { position: sticky; top: 0; z-index: 20; background: rgba(20,22,17,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; }
+.nav-logo { text-decoration: none; }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
+.nav-back { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-back:hover { color: var(--gold); }
+article { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+.post-tag { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 24px; text-wrap: balance; }
+.post-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 48px; display: flex; gap: 16px; }
+.post-meta .sep { opacity: 0.4; }
+h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin: 48px 0 16px; border-top: 1px solid var(--border); padding-top: 32px; }
+p, li { color: var(--fg); }
+p { margin: 0 0 20px; }
+ul { padding-left: 20px; margin: 0 0 24px; }
+li { margin-bottom: 8px; }
+strong { color: var(--gold-glow); font-weight: 600; }
+code { background: var(--surface); padding: 2px 6px; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; }
+figure { margin: 32px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--border); background: #1b1d17; }
+figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+.structure-box { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; margin: 16px 0 32px; overflow-x: auto; }
+.structure-box pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+.structure-box .hl { color: var(--gold); }
+.alert-box { background: rgba(178,174,136,0.06); border-left: 3px solid var(--gold-dim); padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--muted); }
+.alert-box strong { display: block; color: var(--gold); margin-bottom: 4px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 32px; }
+.tag { background: rgba(94,99,66,0.2); border: 1px solid var(--accent); color: var(--gold); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; padding: 2px 7px; }
+footer { text-align: center; padding: 32px 24px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); max-width: 680px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="nav-brand">EMG</span></a>
+  <a href="../index.html#blog" class="nav-back">← Blog</a>
+</nav>
+
+<article>
+  <p class="post-tag">Producto · Publicación</p>
+  <h1>De app a libro: el Cuaderno de tu pastora, también en papel</h1>
+  <div class="post-meta">
+    <span>Eloy Murillo Granado</span><span class="sep">·</span><span>Dic 2026</span><span class="sep">·</span><span>3 min</span>
+  </div>
+
+  <p>El Cuaderno de tu pastora es una app para enseñar trucos a una pastora alemana: 27 trucos con sus pasos, un plan de 8 semanas y un diario de sesiones. La gente que busca esto en Amazon busca un libro, no una app. Así que lo he convertido en uno.</p>
+
+  <h2>Del código al manuscrito</h2>
+  <p>Los trucos ya estaban escritos dentro de la app, como datos: nombre, orden, gesto, pasos, consejo y el error más común. En vez de copiarlos a mano, un script los saca del código y monta el libro. Si cambio un truco en la app, el libro sale igual de actualizado.</p>
+  <div class="structure-box"><pre><span class="hl">app (datos de los trucos)</span> ──► manuscrito ──► <span class="hl">ebook</span> (EPUB)
+                            └──► maqueta 6 × 9 ──► <span class="hl">tapa blanda</span> (PDF)</pre></div>
+
+  <h2>Dos versiones</h2>
+  <ul>
+    <li><strong>Ebook:</strong> sin las hojas para rellenar, que en un Kindle no sirven.</li>
+    <li><strong>Tapa blanda:</strong> 33 páginas de 6 × 9 pulgadas en blanco y negro, con hojas de registro para apuntar cada sesión a mano.</li>
+    <li><strong>Portada con lomo:</strong> el ancho del lomo depende de las páginas (en papel blanco, 0,002252 pulgadas por página), así que se calcula sola cada vez que cambia el libro.</li>
+  </ul>
+  <div class="tags"><span class="tag">Python</span><span class="tag">Pandoc</span><span class="tag">Chrome headless</span><span class="tag">Amazon KDP</span></div>
+
+  <div class="alert-box">
+    <strong>Transparencia</strong>
+    El texto está generado con ayuda de IA a partir de mi app y revisado por mí. Amazon pide declararlo al publicar, y así lo haré.
+  </div>
+
+  <h2>Lo siguiente</h2>
+  <p>Leerlo entero con calma, abrir la cuenta de publicación y subir las dos versiones. La app seguirá a la venta aparte, con pago único.</p>
+</article>
+
+<footer>© 2026 Eloy Murillo Granado · Sevilla</footer>
+
+</body>
+</html>

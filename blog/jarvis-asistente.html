@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jarvis: mi asistente con voz, sin internet y con agentes — EMG</title>
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="Un asistente que vive en mi PC: se despierta con dos palmadas, habla sin internet, maneja el ordenador y tiene agentes con IA local que trabajan y me piden aprobación.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0c0e0a; --surface: #141611; --border: #20221c; --fg: #ebeae1; --muted: #b1b0a1;
+  --gold: #b2ae88; --gold-dim: #8d8b70; --gold-glow: #c9c5a4; --accent: #5e6342;
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif; --font-body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1rem; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav { position: sticky; top: 0; z-index: 20; background: rgba(20,22,17,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; }
+.nav-logo { text-decoration: none; }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
+.nav-back { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-back:hover { color: var(--gold); }
+article { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+.post-tag { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 24px; text-wrap: balance; }
+.post-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 48px; display: flex; gap: 16px; }
+.post-meta .sep { opacity: 0.4; }
+h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin: 48px 0 16px; border-top: 1px solid var(--border); padding-top: 32px; }
+p, li { color: var(--fg); }
+p { margin: 0 0 20px; }
+ul { padding-left: 20px; margin: 0 0 24px; }
+li { margin-bottom: 8px; }
+strong { color: var(--gold-glow); font-weight: 600; }
+code { background: var(--surface); padding: 2px 6px; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; }
+figure { margin: 32px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--border); background: #1b1d17; }
+figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+.structure-box { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; margin: 16px 0 32px; overflow-x: auto; }
+.structure-box pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+.structure-box .hl { color: var(--gold); }
+.alert-box { background: rgba(178,174,136,0.06); border-left: 3px solid var(--gold-dim); padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--muted); }
+.alert-box strong { display: block; color: var(--gold); margin-bottom: 4px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 32px; }
+.tag { background: rgba(94,99,66,0.2); border: 1px solid var(--accent); color: var(--gold); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; padding: 2px 7px; }
+footer { text-align: center; padding: 32px 24px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); max-width: 680px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="nav-brand">EMG</span></a>
+  <a href="../index.html#blog" class="nav-back">← Blog</a>
+</nav>
+
+<article>
+  <p class="post-tag">Herramientas · IA aplicada</p>
+  <h1>Jarvis: mi asistente con voz, sin internet y con agentes que trabajan</h1>
+  <div class="post-meta">
+    <span>Eloy Murillo Granado</span><span class="sep">·</span><span>Dic 2026</span><span class="sep">·</span><span>5 min</span>
+  </div>
+
+  <p>No quería otro chat. Quería algo que viviera en mi PC, que se despertara con dos palmadas, que entendiera «Jarvis, sube el volumen» o «Jarvis, recuérdame llamar a la gestoría a las seis» y que, además, hiciera trabajos por mí y solo me pidiera el visto bueno. Lo he montado encima de mi plataforma EMG AI, con todo en local.</p>
+
+  <figure>
+    <img src="img/jarvis-nucleo.png" alt="Jarvis en espera: el núcleo de partículas y los paneles de sistema y servicios, con la IA local, la voz sin internet y el oído escuchando">
+    <figcaption>Jarvis en espera. El núcleo cambia según escucha, piensa o habla.</figcaption>
+  </figure>
+
+  <h2>Qué hace</h2>
+  <ul>
+    <li><strong>Voz sin internet:</strong> habla con Piper, una voz en español que corre en el procesador, y escucha con el reconocedor de Windows.</li>
+    <li><strong>Dos palmadas o «Jarvis»:</strong> un oído siempre encendido que solo reacciona cuando le llamo.</li>
+    <li><strong>Maneja el PC:</strong> volumen, música, brillo, abrir programas, capturas, bloquear o apagar (lo delicado, con confirmación).</li>
+    <li><strong>Recordatorios y tiempo:</strong> «recuérdame…», temporizadores y la previsión de cualquier sitio.</li>
+    <li><strong>Agentes que trabajan:</strong> le encargo un documento y un Director lo divide, un Redactor lo escribe con IA local y un Revisor lo comprueba. Al final me pide aprobación.</li>
+    <li><strong>Biblioteca de encargos:</strong> plantillas propias por temas, con buscador, para no empezar de cero.</li>
+    <li><strong>Desde el móvil:</strong> por mi red privada, sin abrir nada a internet.</li>
+  </ul>
+  <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">WebGL</span><span class="tag">Ollama</span><span class="tag">Piper</span><span class="tag">LangGraph</span></div>
+
+  <h2>Cómo funciona</h2>
+  <div class="structure-box"><pre><span class="hl">Micrófono</span> ─► oído (palmadas / «Jarvis») ─► reconocedor de voz
+                                              │
+            órdenes del PC ◄──────────────────┤
+            IA local (Ollama) ◄───────────────┘ ─► <span class="hl">voz Piper</span>
+
+<span class="hl">Encargo</span> ─► Director ─► Redactor ─► Revisor ─► <span class="hl">mi aprobación</span> ─► entrega</pre></div>
+  <p>Todo corre en mi ordenador. La IA de los agentes es un modelo abierto en local, así que no pago por uso ni mando mis documentos fuera.</p>
+
+  <h2>La parte delicada</h2>
+  <ul>
+    <li><strong>Windows me bloqueó el dictado.</strong> El Control inteligente de aplicaciones no deja cargar la librería nativa de Whisper. No lo desactivé: cambié al reconocedor de voz de Windows y le enseñé las frases que uso, con gramáticas. Pasó de entender «Caries sube el volumen» a «Jarvis sube el volumen».</li>
+    <li><strong>Nada se aprueba solo.</strong> Cada trabajo de los agentes lleva una huella SHA-256 y solo se entrega cuando yo apruebo esa versión exacta.</li>
+    <li><strong>Lo que puede salir caro, con confirmación:</strong> apagar, reiniciar o cerrar sesión siempre preguntan antes.</li>
+  </ul>
+  <div class="alert-box">
+    <strong>Las pruebas</strong>
+    El proyecto pasa 367 pruebas automáticas, incluidas las del panel con su base de datos PostgreSQL y el circuito completo de los agentes.
+  </div>
+
+  <h2>Lo siguiente</h2>
+  <p>Que los agentes me preparen los borradores de lo que más repito, que Jarvis me lea por la mañana lo que tengo pendiente y probar un dictado mejor que funcione con las protecciones de Windows activadas.</p>
+  <p>El código está por ahora en un repositorio privado.</p>
+</article>
+
+<footer>© 2026 Eloy Murillo Granado · Sevilla</footer>
+
+</body>
+</html>

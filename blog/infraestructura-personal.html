@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recuperar mi infraestructura personal — EMG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="Copias verificadas de SQLite y Docker, recuperación local aislada y decisiones pendientes antes de migrar a la nube.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:        #0c0e0a;
+  --surface:   #141611;
+  --border:    #20221c;
+  --fg:        #ebeae1;
+  --muted:     #b1b0a1;
+  --gold:      #b2ae88;
+  --gold-dim:  #8d8b70;
+  --gold-glow: #c9c5a4;
+  --accent:    #5e6342;
+  --code-bg:   #141611;
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif;
+  --font-body:    'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 21;
+  background: rgba(20,22,17,0.95);
+}
+
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: rgba(20,22,17,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px max(24px, env(safe-area-inset-left, 16px));
+}
+
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--gold); }
+.nav-sep { color: var(--border); font-size: 1rem; }
+.nav-current { font-size: 0.82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.article-wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
+
+.article-header { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.article-eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 16px; }
+.article-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.15; color: var(--fg); margin: 0 0 20px; text-wrap: balance; text-transform: uppercase; }
+.article-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.article-meta span { display: flex; align-items: center; gap: 5px; }
+
+.article-body h2 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--fg); margin: 48px 0 16px; text-wrap: balance; text-transform: uppercase; }
+.article-body h3 { font-size: 1rem; font-weight: 600; color: var(--gold-dim); letter-spacing: 0.06em; text-transform: uppercase; margin: 32px 0 12px; }
+.article-body p { color: var(--muted); margin: 0 0 18px; max-width: 65ch; }
+.article-body strong { color: var(--fg); font-weight: 500; }
+.article-body ul, .article-body ol { color: var(--muted); padding-left: 22px; margin: 0 0 18px; }
+.article-body li { margin-bottom: 6px; }
+.article-body a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-dim); transition: border-color 0.2s; }
+.article-body a:hover { border-color: var(--gold); }
+
+.article-body pre { background: var(--code-bg); border: 1px solid var(--border); border-left: 3px solid var(--gold-dim); padding: 20px 22px; overflow-x: auto; margin: 0 0 18px; font-size: 0.85rem; line-height: 1.6; }
+.article-body code { font-family: 'JetBrains Mono',Consolas,monospace; font-size: 0.88em; }
+.article-body p code, .article-body li code { background: var(--code-bg); padding: 2px 6px; color: var(--gold-glow); font-size: 0.85em; }
+
+.callout { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); padding: 16px 20px; margin: 0 0 18px; font-size: 0.9rem; }
+.callout strong { color: var(--gold); display: block; margin-bottom: 4px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { background: var(--surface); color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+td:first-child { color: var(--fg); font-weight: 500; }
+tr.winner td { background: rgba(58,64,32,0.5); }
+tr.winner td:first-child { color: var(--gold); }
+
+.arch-diagram { background: var(--code-bg); border: 1px solid var(--border); padding: 28px 24px; margin: 0 0 18px; font-size: 0.82rem; font-family: 'JetBrains Mono',Consolas,monospace; color: var(--muted); line-height: 1.8; overflow-x: auto; }
+.arch-diagram .gold { color: var(--gold); }
+.arch-diagram .dim  { color: var(--border); }
+
+.article-footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.author-sig { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--gold-dim); letter-spacing: 0.1em; }
+.back-to-blog { color: var(--muted); font-size: 0.85rem; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.back-to-blog:hover { color: var(--gold); }
+
+@media (max-width: 640px) {
+  .article-wrap { padding: 40px 0 60px; }
+  .article-title { font-size: 1.8rem; }
+  nav { padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="back-link">← EMG</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-current">Blog</span>
+</nav>
+
+<article class="article-wrap">
+
+  <header class="article-header">
+    <p class="article-eyebrow">Blog · Infraestructura</p>
+    <h1 class="article-title">Recuperar mi infraestructura personal: copias y pruebas antes de la nube</h1>
+    <div class="article-meta">
+      <span>◎ Octubre 2026</span>
+      <span>⟳ 5 min lectura</span>
+      <span>⬡ Sevilla</span>
+    </div>
+  </header>
+
+  <div class="article-body">
+
+    <p>Estoy ordenando mis proyectos, bases de datos y automatizaciones para poder recuperarlos cuando cambie de equipo o falle un disco. He comprobado varias copias locales. El paso de ejecutarlo todo con el ordenador apagado sigue en preparación.</p>
+
+    <p>Este es el estado que puedo demostrar hoy, con sus límites. La infraestructura en la nube descrita en un borrador anterior no está desplegada.</p>
+
+    <div class="callout">
+      <strong>Estado: recuperación local probada</strong>
+      Hay copias y restauraciones aisladas verificadas. Falta una segunda copia independiente, probar credenciales y aprobar el coste de cualquier servicio remoto.
+    </div>
+
+    <h2>El problema de partida</h2>
+
+    <p>Los datos de dos volúmenes de <strong>n8n</strong> residen en Docker local. Conservar los archivos no basta: las bases SQLite pueden usar WAL y una copia directa de un archivo abierto puede perder transacciones recientes. También necesito poder reconstruir proyectos con cambios locales todavía sin commit.</p>
+
+    <p>Por eso separé tres pruebas: integridad del archivo, restauración de una copia y arranque de la aplicación en un volumen nuevo.</p>
+
+    <h2>Copias que sí se han probado</h2>
+
+    <p>Dos copias de volúmenes Docker se restauraron en carpetas nuevas. Sus archivos coincidieron por hash; las bases SQLite superaron las comprobaciones de integridad y claves foráneas. Después se inició una copia de n8n en un volumen nuevo, con la red desactivada. El registro confirmó que n8n estaba listo; el contenedor se detuvo limpiamente.</p>
+
+    <p>En BarControl se creó una copia consistente mediante la API de SQLite, que incorpora las transacciones confirmadas en WAL. La copia pasó integridad y una restauración de archivo. El arranque de la aplicación con esa copia sigue pendiente.</p>
+
+    <p>Estas verificaciones no demuestran aún que las credenciales cifradas de n8n funcionen ni que los servicios externos respondan. Tampoco sustituyen una copia en otro dispositivo o proveedor.</p>
+
+    <h2>Tareas programadas con resultados visibles</h2>
+
+    <p>La cadena semanal produce recibos por paso. En la ejecución revisada, las copias de SQLite y Docker terminaron correctamente. El resultado global fue de atención porque había cambios locales sin commit, la bóveda de Bitwarden estaba bloqueada y dos comprobaciones del inventario fallaron. Estas dos comprobaciones se corrigieron y volvieron a pasar. Los otros dos estados siguen visibles.</p>
+
+    <p>También encontré una tarea diaria que añadía todos los archivos a Git y hacía commit y push sin revisión. La desactivé. Una copia local y una publicación en GitHub son decisiones distintas.</p>
+
+    <h2>La nube aún es una decisión</h2>
+
+    <p>He comparado opciones de alojamiento, pero todavía no he contratado ni desplegado un VPS. Un precio anunciado no cubre necesariamente impuestos, dirección IPv4, almacenamiento adicional, copias, dominio y tiempo de mantenimiento. Elegiré un servicio solo después de definir el trabajo que debe seguir activo con el PC apagado y un límite de gasto.</p>
+
+    <div class="arch-diagram">
+<span class="gold">Estado comprobado</span>
+Docker local → copia de volúmenes → restauración aislada → n8n inicia
+SQLite activa → copia mediante API SQLite → integridad y restauración
+Git local → bundles verificados; cambios sin commit protegidos
+
+<span class="dim">Pendiente: segundo destino independiente, credenciales y nube.</span>
+    </div>
+
+    <h2>Qué he aprendido</h2>
+
+    <p>Una copia no está terminada porque exista un archivo con la extensión correcta. Compruebo integridad, hashes y una restauración en un lugar distinto. En SQLite, además, uso una copia transaccional para incorporar WAL. En Docker restauro sobre volúmenes nuevos para preservar los originales.</p>
+
+    <p>Los avisos también deben distinguir entre una protección deliberada —por ejemplo, un repositorio con cambios locales— y un fallo al crear o verificar la copia. Así puedo actuar sobre la causa sin ocultar el problema.</p>
+
+    <h2>Lo que queda pendiente</h2>
+
+    <p>No asigno un porcentaje de avance a una recuperación. Estos son los controles que todavía faltan:</p>
+
+    <ol>
+      <li><strong>Copia independiente</strong> de bases, volúmenes y documentos seleccionados, con restauración desde ese destino.</li>
+      <li><strong>Recuperación de cuentas</strong> y una exportación Bitwarden cifrada con contraseña independiente, conservada fuera de la cuenta.</li>
+      <li><strong>n8n completo</strong>: verificar credenciales y workflows de forma controlada, sin escribir en servicios reales durante la prueba.</li>
+      <li><strong>Entorno limpio</strong>: instalar herramientas y dependencias, recuperar proyectos y probar sus datos.</li>
+      <li><strong>PC apagado</strong>: aprobar presupuesto, desplegar solo los flujos necesarios y configurar avisos de fallo.</li>
+    </ol>
+
+    <p>Actualizaré este artículo cuando exista una segunda copia restaurada y un servicio remoto realmente funcionando.</p>
+
+    <div class="callout">
+      <strong>Alcance de este artículo</strong>
+      Describe pruebas locales verificadas. No incluye contraseñas, claves, códigos de recuperación ni datos de negocio.
+    </div>
+
+  </div>
+
+  <footer class="article-footer">
+    <span class="author-sig">— EMG</span>
+    <a href="../index.html#blog" class="back-to-blog">← Volver al blog</a>
+  </footer>
+
+</article>
+</body>
+</html>

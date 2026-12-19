@@ -1,0 +1,384 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<title>EMG — Eloy Murillo Granado</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="EMG — software práctico, AgroTech e ingeniería de sistemas de Eloy Murillo Granado.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:        #0c0e0a;   /* carbon profundo / tierra oscura */
+  --surface:   #141611;   /* verde oscuro apagado */
+  --line:      #20221c;   /* gris oliva sutil */
+  --border:    #20221c;
+  --fg:        #ebeae1;   /* blanco perla suave */
+  --muted:     #b1b0a1;   /* gris verdoso atenuado */
+  --accent:    #b2ae88;   /* crema dorado / oro suave */
+  --gold:      #b2ae88;
+  --gold-dim:  #8d8b70;
+  --gold-glow: #c9c5a4;
+  --mark:      #5e6342;   /* verde bosque forestal - color de marca principal */
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif;
+  --font-body:    'Barlow', system-ui, sans-serif;
+  --font-code:    'JetBrains Mono', monospace;
+  color-scheme: dark;
+}
+
+h1, h2, h3, .section-title, .project-name, .blog-title { text-transform: uppercase; letter-spacing: .03em; }
+code, pre, .project-stack { font-family: var(--font-code); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: rgba(20,22,17,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px max(24px, env(safe-area-inset-left, 16px));
+  gap: 16px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 21;
+  background: rgba(30,33,16,0.92);
+}
+
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { width: 36px; height: 36px; flex-shrink: 0; }
+.nav-brand { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
+.nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+
+.hero { max-width: 900px; margin: 0 auto; padding: 80px 24px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.hero-text h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 300; line-height: 1.1; margin: 0 0 20px; color: var(--fg); text-wrap: balance; }
+.hero-text h1 span { color: var(--gold); font-style: italic; }
+.hero-text p { color: var(--muted); font-size: 1rem; max-width: 38ch; margin: 0 0 28px; }
+.hero-cta { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1.5px solid var(--gold-dim); color: var(--gold); padding: 10px 22px; font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.2s; }
+.hero-cta:hover { border-color: var(--gold); background: rgba(201,170,106,0.08); }
+.hero-mark { display: flex; align-items: center; justify-content: center; }
+.hero-mark svg { width: 100%; max-width: 280px; filter: drop-shadow(0 0 32px rgba(201,170,106,0.18)); }
+
+.section { max-width: 900px; margin: 0 auto; padding: 64px 24px; }
+.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+.section-eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim); }
+.section-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; color: var(--fg); margin: 0; text-wrap: balance; }
+
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.project-card { background: var(--surface); border: 1px solid var(--border); padding: 28px 24px 24px; position: relative; text-decoration: none; color: inherit; display: block; transition: border-color 0.2s, transform 0.2s; overflow: hidden; }
+.project-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--border); transition: background 0.2s; }
+.project-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.project-card:hover::before { background: var(--gold); }
+.project-tag { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 10px; }
+.project-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; color: var(--fg); margin: 0 0 10px; }
+.project-desc { font-size: 0.88rem; color: var(--muted); margin: 0 0 20px; line-height: 1.55; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.tag { font-size: 0.72rem; padding: 3px 9px; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.04em; }
+
+.blog-list { display: flex; flex-direction: column; gap: 0; }
+.blog-item { display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: start; padding: 28px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; transition: opacity 0.2s; }
+.blog-item:hover { opacity: 0.85; }
+.blog-item:first-child { border-top: 1px solid var(--border); }
+.blog-date { font-size: 0.78rem; color: var(--gold-dim); letter-spacing: 0.05em; padding-top: 4px; font-variant-numeric: tabular-nums; }
+.blog-tag-line { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mark); margin: 0 0 6px; }
+.blog-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; color: var(--fg); margin: 0 0 6px; text-wrap: balance; }
+.blog-excerpt { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.55; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.about-text p { color: var(--muted); margin: 0 0 16px; max-width: 50ch; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-highlight { color: var(--fg); font-weight: 500; }
+.about-links { display: flex; flex-direction: column; gap: 12px; }
+.about-link { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; color: var(--fg); font-size: 0.88rem; transition: border-color 0.2s; }
+.about-link:hover { border-color: var(--gold-dim); }
+.about-link-icon { color: var(--gold-dim); font-size: 1rem; flex-shrink: 0; }
+
+footer { border-top: 1px solid var(--border); padding: 32px max(24px, env(safe-area-inset-left, 16px)); display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 900px; margin: 0 auto; }
+.footer-sig { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--gold-dim); letter-spacing: 0.1em; }
+.footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; padding: 48px 0 40px; gap: 32px; }
+  .hero-mark { order: -1; }
+  .hero-mark svg { max-width: 160px; }
+  .hero-text h1 { font-size: 2.4rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  nav { padding: 12px 16px; flex-wrap: wrap; }
+  .nav-links { width: 100%; flex: 0 0 100%; justify-content: flex-start; flex-wrap: wrap; gap: 20px; min-width: 0; }
+  .nav-links a { font-size: 0.72rem; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" title="EMG Master Hybrid">
+      <!-- Escudo protector -->
+      <path d="M18 2 L30 7 L30 20 C30 27 24 31 18 34 C12 31 6 27 6 20 L6 7 Z" fill="#141611" stroke="#5e6342" stroke-width="1.3"/>
+      <!-- Arbol tecnologico: copa circular + tronco -->
+      <circle cx="18" cy="14" r="4.5" fill="#5e6342" stroke="#b2ae88" stroke-width="0.8"/>
+      <line x1="18" y1="18.5" x2="18" y2="24" stroke="#b2ae88" stroke-width="1.2"/>
+      <!-- Ramas -->
+      <line x1="18" y1="20.5" x2="15" y2="18" stroke="#b2ae88" stroke-width="0.8"/>
+      <line x1="18" y1="20.5" x2="21" y2="18" stroke="#b2ae88" stroke-width="0.8"/>
+      <!-- Pulso ECG -->
+      <polyline points="8,21 10,21 11.5,18 13,24 14.5,21 17,21" stroke="#b2ae88" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Raices binarias -->
+      <text x="12.5" y="30" font-family="monospace" font-size="4.5" fill="#5e6342" letter-spacing="1">01</text>
+    </svg>
+    <span class="nav-brand">EMG</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Código,<br><span>automatización</span><br>y sistemas.</h1>
+    <p>Desarrollo de productos digitales, infraestructura personal y automatización de procesos. Sevilla.</p>
+    <a href="#proyectos" class="hero-cta">Ver proyectos →</a>
+  </div>
+  <div class="hero-mark">
+    <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EMG Master Hybrid - Escudo con arbol tecnologico, pulso ECG y raices binarias">
+      <!-- Marco exterior octogonal -->
+      <polygon points="60,4 160,4 216,60 216,160 160,216 60,216 4,160 4,60" fill="none" stroke="#20221c" stroke-width="1.5"/>
+      <!-- Escudo protector principal -->
+      <path d="M110 18 L180 46 L180 128 C180 168 146 188 110 202 C74 188 40 168 40 128 L40 46 Z" fill="#141611" stroke="#5e6342" stroke-width="2"/>
+      <!-- Fondo interior escudo -->
+      <path d="M110 30 L168 54 L168 126 C168 160 140 178 110 190 C80 178 52 160 52 126 L52 54 Z" fill="#141611" stroke="#20221c" stroke-width="1"/>
+      <!-- Arbol tecnologico: copa -->
+      <circle cx="110" cy="95" r="34" fill="#5e6342" opacity="0.85"/>
+      <circle cx="110" cy="95" r="34" fill="none" stroke="#b2ae88" stroke-width="1.5"/>
+      <!-- Rama izquierda copa -->
+      <ellipse cx="86" cy="88" rx="14" ry="10" fill="#5e6342" opacity="0.7"/>
+      <!-- Rama derecha copa -->
+      <ellipse cx="134" cy="88" rx="14" ry="10" fill="#5e6342" opacity="0.7"/>
+      <!-- Tronco -->
+      <rect x="105" y="129" width="10" height="22" fill="#b2ae88" rx="2"/>
+      <!-- Pulso ECG - atraviesa el escudo horizontalmente -->
+      <polyline points="48,148 62,148 70,132 78,164 86,148 94,148 102,140 110,156 118,148 126,148 134,140 142,156 150,148 162,148 172,148" stroke="#b2ae88" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Raices binarias -->
+      <text x="62" y="192" font-family="monospace" font-size="13" fill="#5e6342" letter-spacing="4" opacity="0.9">0 1 0 1</text>
+      <!-- Lineas de raiz que bajan del tronco -->
+      <line x1="110" y1="151" x2="88" y2="168" stroke="#5e6342" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="110" y1="151" x2="110" y2="170" stroke="#5e6342" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="110" y1="151" x2="132" y2="168" stroke="#5e6342" stroke-width="1.2" stroke-dasharray="3,2"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="proyectos">
+  <div class="section-header">
+    <span class="section-eyebrow">Trabajo</span>
+    <h2 class="section-title">Proyectos</h2>
+  </div>
+  <div class="project-grid">
+    <a href="#" class="project-card">
+      <p class="project-tag">SaaS · Hostelería</p>
+      <h3 class="project-name">BarControl Pro</h3>
+      <p class="project-desc">Sistema de gestión para bares y restaurantes. Control de inventario, cierres de caja y estadísticas en tiempo real.</p>
+      <div class="project-stack">
+        <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Electron</span>
+      </div>
+    </a>
+    <a href="#" class="project-card">
+      <p class="project-tag">App · Familia</p>
+      <h3 class="project-name">Papá Tardeo</h3>
+      <p class="project-desc">App para que los niños pidan tapas desde la mesa con un iPad. El padre aprueba cada pedido desde el móvil.</p>
+      <div class="project-stack">
+        <span class="tag">React Native</span><span class="tag">n8n</span><span class="tag">Firebase</span>
+      </div>
+    </a>
+    <a href="#" class="project-card">
+      <p class="project-tag">Web · Corporativa</p>
+      <h3 class="project-name">Cinegética Danone</h3>
+      <p class="project-desc">Plataforma web para la web cinegética de Danone. Catálogo de productos, formularios y tracking de usuarios.</p>
+      <div class="project-stack">
+        <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span>
+      </div>
+    </a>
+    <a href="#" class="project-card">
+      <p class="project-tag">VR · Industrial</p>
+      <h3 class="project-name">VRHINO</h3>
+      <p class="project-desc">Plataforma de realidad virtual para formación industrial y simulación de entornos de trabajo complejos.</p>
+      <div class="project-stack">
+        <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">n8n</span>
+      </div>
+    </a>
+    <a href="blog/jarvis-asistente.html" class="project-card">
+      <p class="project-tag">Herramienta · IA aplicada</p>
+      <h3 class="project-name">Jarvis</h3>
+      <p class="project-desc">Asistente con voz sin internet que maneja el PC y tiene agentes con IA local que trabajan y piden aprobación.</p>
+      <div class="project-stack">
+        <span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">WebGL</span>
+      </div>
+    </a>
+    <a href="blog/isla-claude.html" class="project-card">
+      <p class="project-tag">Herramienta · IA aplicada</p>
+      <h3 class="project-name">Isla</h3>
+      <p class="project-desc">Isla flotante para Windows que enseña lo que hace Claude Code y deja aprobar permisos desde arriba de la pantalla.</p>
+      <div class="project-stack">
+        <span class="tag">Electron</span><span class="tag">Node.js</span><span class="tag">Claude Code</span>
+      </div>
+    </a>
+    <a href="blog/oficina-bots.html" class="project-card">
+      <p class="project-tag">Trading · Datos</p>
+      <h3 class="project-name">Oficina de bots</h3>
+      <p class="project-desc">Bot de trading de criptomonedas con 100 € y una oficina 3D para verlo trabajar. Nueve años de backtest, testnet, Telegram e informe para la renta.</p>
+      <div class="project-stack">
+        <span class="tag">Node.js</span><span class="tag">Three.js</span><span class="tag">ccxt</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="blog">
+  <div class="section-header">
+    <span class="section-eyebrow">Escritura</span>
+    <h2 class="section-title">Blog</h2>
+  </div>
+  <div class="blog-list">
+    <a href="blog/jarvis-asistente.html" class="blog-item">
+      <span class="blog-date">Dic 2026</span>
+      <div>
+        <p class="blog-tag-line">Herramientas · IA aplicada</p>
+        <h3 class="blog-title">Jarvis: mi asistente con voz, sin internet y con agentes que trabajan</h3>
+        <p class="blog-excerpt">Se despierta con dos palmadas, maneja el PC y tiene agentes con IA local que hacen encargos y me piden el visto bueno.</p>
+      </div>
+    </a>
+    <a href="blog/barcontrolpro-venta.html" class="blog-item">
+      <span class="blog-date">Dic 2026</span>
+      <div>
+        <p class="blog-tag-line">Producto · Hostelería</p>
+        <h3 class="blog-title">BarControlPro: lo que le faltaba para poder venderlo</h3>
+        <p class="blog-excerpt">Revisión a fondo antes de venderlo: comandas en tiempo real que ya funcionaban, tres fallos de seguridad corregidos y un error que solo salía en Windows.</p>
+      </div>
+    </a>
+    <a href="blog/cuaderno-libro.html" class="blog-item">
+      <span class="blog-date">Dic 2026</span>
+      <div>
+        <p class="blog-tag-line">Producto · Publicación</p>
+        <h3 class="blog-title">De app a libro: el Cuaderno de tu pastora, también en papel</h3>
+        <p class="blog-excerpt">Los 27 trucos de mi app, convertidos en libro digital y de papel para Amazon, sacando el texto directamente del código.</p>
+      </div>
+    </a>
+    <a href="blog/oficina-bots.html" class="blog-item">
+      <span class="blog-date">Nov 2026</span>
+      <div>
+        <p class="blog-tag-line">Trading · IA aplicada</p>
+        <h3 class="blog-title">Un bot de trading con 100 €, medido con nueve años de datos</h3>
+        <p class="blog-excerpt">Una oficina 3D donde cada estrategia es un robot, y lo que de verdad dicen los datos: pierde mucho menos en las caídas, pero no te hace rico.</p>
+      </div>
+    </a>
+    <a href="blog/isla-claude.html" class="blog-item">
+      <span class="blog-date">Nov 2026</span>
+      <div>
+        <p class="blog-tag-line">Herramientas · IA aplicada</p>
+        <h3 class="blog-title">Mi propia isla para Claude Code en Windows, gratis</h3>
+        <p class="blog-excerpt">Una isla arriba de la pantalla con lo que hace Claude Code y botones para darle permiso, hecha con Electron y hooks.</p>
+      </div>
+    </a>
+        <a href="blog/5apps-mvp.html" class="blog-item">
+      <span class="blog-date">Nov 2026</span>
+      <div>
+        <p class="blog-tag-line">Ingeniería · Software</p>
+        <h3 class="blog-title">5 apps, 5 semanas: por qué construir en lugar de planear</h3>
+        <p class="blog-excerpt">El monorepo donde estoy construyendo Flujoteca, Comiditas, Papá Tardeo, Cinegética y VRHINO en paralelo.</p>
+      </div>
+    </a>
+    <a href="blog/proyecto-bar.html" class="blog-item">
+      <span class="blog-date">Nov 2026</span>
+      <div>
+        <p class="blog-tag-line">Software · Negocios</p>
+        <h3 class="blog-title">Buscar bar en Sevilla: cómo uso datos para no comprar un error</h3>
+        <p class="blog-excerpt">Criterios, fuentes y el dashboard que construí para filtrar locales hosteleros antes de invertir.</p>
+      </div>
+    </a>
+    <a href="blog/infraestructura-personal.html" class="blog-item">
+      <span class="blog-date">Oct 2026</span>
+      <div>
+        <p class="blog-tag-line">Ingeniería · Sistemas</p>
+        <h3 class="blog-title">Recuperar mi infraestructura personal: copias y pruebas antes de la nube</h3>
+        <p class="blog-excerpt">Cómo comprobé copias SQLite y volúmenes Docker, y qué falta antes de depender de un servicio remoto.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="sobre">
+  <div class="section-header">
+    <span class="section-eyebrow">Quién</span>
+    <h2 class="section-title">Sobre mí</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Soy <span class="about-highlight">Eloy Murillo Granado</span>, desarrollador y constructor de sistemas digitales basado en Sevilla.</p>
+      <p>Trabajo en el cruce entre el software de producto, la automatización y la infraestructura. Por las mañanas, código. Por las tardes, campo y tierra. Esa dualidad define todo lo que construyo.</p>
+      <p>Tres líneas de trabajo: <span class="about-highlight">software para negocios</span> (herramientas para hostelería y comercios), <span class="about-highlight">AgroTech</span> (tecnología aplicada a explotaciones agrarias) e <span class="about-highlight">ingeniería de sistemas</span> (copias, control de versiones, infraestructura propia).</p>
+      <p>Actualmente: BarControl Pro en fase cloud, búsqueda de local hostelero en Sevilla con datos, y construyendo 5 MVPs en paralelo.</p>
+    </div>
+    <div class="about-links">
+      <a href="https://github.com/emurillogranado-svg" target="_blank" rel="noopener" class="about-link">
+        <span class="about-link-icon">⟨/⟩</span>
+        <div>
+          <div style="font-weight:500">GitHub</div>
+          <div style="font-size:0.8rem;color:var(--muted)">emurillogranado-svg</div>
+        </div>
+      </a>
+      <a href="mailto:emurillogranado@gmail.com" class="about-link">
+        <span class="about-link-icon">@</span>
+        <div>
+          <div style="font-weight:500">Email</div>
+          <div style="font-size:0.8rem;color:var(--muted)">emurillogranado@gmail.com</div>
+        </div>
+      </a>
+      <div class="about-link" style="cursor:default">
+        <span class="about-link-icon">◎</span>
+        <div>
+          <div style="font-weight:500">Ubicación</div>
+          <div style="font-size:0.8rem;color:var(--muted)">Sevilla, España</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-sig">EMG</span>
+  <span class="footer-copy">© 2026 Eloy Murillo Granado · Sevilla</span>
+</footer>
+
+</body>
+</html>

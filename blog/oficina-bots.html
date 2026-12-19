@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un bot de trading con 100 €, medido con nueve años de datos — EMG</title>
+<meta name="author" content="Eloy Murillo Granado">
+<meta name="description" content="Vi en redes una oficina 3D de bots de trading y me hice la mía: 100 € de capital, nueve años de datos reales, testnet, avisos por Telegram y hasta el informe para la renta.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0c0e0a; --surface: #141611; --border: #20221c; --fg: #ebeae1; --muted: #b1b0a1;
+  --gold: #b2ae88; --gold-dim: #8d8b70; --gold-glow: #c9c5a4; --accent: #5e6342;
+  --font-display: 'Barlow Condensed', Arial Narrow, sans-serif; --font-body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1rem; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav { position: sticky; top: 0; z-index: 20; background: rgba(20,22,17,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; gap: 16px; }
+.nav-logo { text-decoration: none; }
+.nav-brand { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
+.nav-back { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-back:hover { color: var(--gold); }
+article { max-width: 680px; margin: 0 auto; padding: 64px 24px 80px; }
+.post-tag { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 24px; text-wrap: balance; }
+.post-meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 48px; display: flex; gap: 16px; }
+.post-meta .sep { opacity: 0.4; }
+h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin: 48px 0 16px; border-top: 1px solid var(--border); padding-top: 32px; }
+p, li { color: var(--fg); }
+p { margin: 0 0 20px; }
+ul { padding-left: 20px; margin: 0 0 24px; }
+li { margin-bottom: 8px; }
+strong { color: var(--gold-glow); font-weight: 600; }
+code { background: var(--surface); padding: 2px 6px; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; }
+figure { margin: 32px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--border); background: #1b1d17; }
+figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+.structure-box { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; margin: 16px 0 32px; overflow-x: auto; }
+.structure-box pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+.structure-box .hl { color: var(--gold); }
+.alert-box { background: rgba(178,174,136,0.06); border-left: 3px solid var(--gold-dim); padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--muted); }
+.alert-box strong { display: block; color: var(--gold); margin-bottom: 4px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 32px; }
+.tag { background: rgba(94,99,66,0.2); border: 1px solid var(--accent); color: var(--gold); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; padding: 2px 7px; }
+footer { text-align: center; padding: 32px 24px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); max-width: 680px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="nav-brand">EMG</span></a>
+  <a href="../index.html#blog" class="nav-back">← Blog</a>
+</nav>
+
+<article>
+  <p class="post-tag">Trading · IA aplicada</p>
+  <h1>Un bot de trading con 100 €, medido con nueve años de datos</h1>
+  <div class="post-meta">
+    <span>Eloy Murillo Granado</span><span class="sep">·</span><span>Nov 2026</span><span class="sep">·</span><span>5 min</span>
+  </div>
+
+  <p>Vi en Instagram una oficina en 3D llena de robots: cada uno era un bot de trading y se sentaba a "teclear" cuando abría una operación. Lo vendían. Me pregunté dos cosas: si podía hacerlo yo y, sobre todo, si de verdad gana dinero. Lo primero fue lo fácil. Para lo segundo me puse una regla: <strong>50 € de capital como máximo, y que solo crezca con lo que gane</strong>.</p>
+
+  <figure>
+    <img src="img/oficina-bots.jpg" alt="Oficina 3D con mesas por estrategia, robots que operan con BTC, ETH y SOL y una pantalla grande con el saldo">
+    <figcaption>La oficina: cada mesa es una estrategia y cada robot opera una moneda. La pantalla grande muestra el saldo en directo.</figcaption>
+  </figure>
+
+  <h2>Qué hace</h2>
+  <ul>
+    <li><strong>Cuatro estrategias que trabajan juntas</strong> (cruce de medias, ruptura, momentum y tendencia lenta), las cuatro en Bitcoin, Ethereum y Solana: 12 robots. Probé otras y me quedé solo con la combinación que ganó con todas las monedas. Una IA con modelos de lenguaje está preparada para competir con ellas, pero todavía sin probar.</li>
+    <li><strong>Una bolsa común (1000 € en la testnet):</strong> cada operación usa el 10 % del saldo (medí del 5 % al 30 % y esa es la zona que mejor aprovecha el riesgo), ajustado a lo nerviosa que es cada moneda, con comisiones reales y stop de pérdidas. Las ganancias no tienen techo; las pérdidas sí: se para si el saldo cae un 30 %.</li>
+    <li><strong>Por fases hasta el dinero real:</strong> demo, precios reales con dinero ficticio, testnet con órdenes de verdad y, al final, dinero real con candados. No arranca sin una frase de confirmación, sin una clave que no permita retiradas y sin dos semanas de testnet.</li>
+    <li><strong>Telegram como mando a distancia:</strong> avisa de cada operación y de los fallos, manda un resumen diario y obedece a <code>/estado</code>, <code>/parar</code> y <code>/seguir</code>, solo desde mi chat.</li>
+    <li><strong>Las 24 horas en la nube, sin pagar más:</strong> ahora vive en el servidor que ya tengo para mi agencia de IA, aislado del resto: usuario propio sin permisos de administrador, límites de memoria y de procesador y sin acceso a nada de la agencia. También puede ir en Oracle Cloud (gratis para siempre) o en AWS (6 meses gratis). Se sube con un clic desde un menú de Windows, vuelve a arrancar solo si la máquina se reinicia y se puede mudar de una a otra con su historial.</li>
+  </ul>
+  <div class="tags"><span class="tag">Node.js</span><span class="tag">Three.js</span><span class="tag">ccxt</span><span class="tag">Ollama</span><span class="tag">node:test</span></div>
+
+  <h2>Lo que dicen los datos</h2>
+  <p>Lo probé con velas de 4 horas de Binance: cinco años con BTC, ETH y SOL, otras monedas que no usé para diseñarlo y casi nueve años con BTC, ETH y BNB.</p>
+  <ul>
+    <li>Cinco años: <strong>+165 % (+22 % al año)</strong> con una caída máxima del 22 %. Comprar y mantener esas monedas: −20 %, con una caída del 82 % por el camino.</li>
+    <li>Nueve años: +57 % al año frente a +73 % de comprar y mantener. <strong>No gana al mercado cuando sube fuerte</strong>, pero en los desplomes de 2018 y 2022 perdió un 17 % mientras el mercado perdía más del 60 %.</li>
+    <li>Con velas de 1 hora o de 15 minutos pierde dinero: las comisiones se lo comen.</li>
+    <li>La mejor estrategia por separado falló con otras monedas. Repartir entre varias fue lo único que aguantó en todas.</li>
+  </ul>
+
+  <h2>La sorpresa de la renta</h2>
+  <p>Le añadí un informe para la declaración: ganancias y pérdidas por FIFO, con comisiones, y qué poner en Renta Web. Con las operaciones que habría hecho en 2025, ganó 13, pero 51 de sus ventas con pérdida tenían una recompra de la misma moneda poco después. Hacienda puede no dejar restar esas pérdidas ese año.</p>
+  <p>Probé la solución obvia, que el bot espere antes de recomprar, y es peor el remedio que la enfermedad: la rentabilidad cae de +21 % a +3,5 % al año. La norma solo retrasa cuándo se resta la pérdida, así que sale más a cuenta adelantar ese poco de impuesto.</p>
+  <p>Lo mismo con proteger lo ganado: un freno que se active al caer desde el máximo o una hucha que aparte parte de cada ganancia no mejoran la relación entre ganancia y riesgo. Lo que de verdad limita las caídas es la propia estrategia, que sale cuando el mercado baja.</p>
+  <div class="alert-box">
+    <strong>Lo que más me ha gustado</strong>
+    Medirlo con honestidad. 52 pruebas automáticas, validación "a ciegas" con datos que el bot no había visto y la comparación siempre contra no hacer nada. Ahora sé para qué sirve (perder menos en las caídas) y para qué no (hacerse rico).
+  </div>
+
+  <h2>Un mes sin operar, y una versión mejor</h2>
+  <p>Entre noviembre y diciembre el mercado cayó más de un 30 % y el bot apenas compró: los filtros lo frenaron decenas de veces. Repitiendo diez de esos días sin filtros, habría perdido un 5 %. Busqué estrategias para ganar en las caídas y probé siete: ninguna aguantó con todas las monedas, y todas empeoraban 2022, el año bajista. Sin poder apostar a la baja, comprar en una caída pierde.</p>
+  <p>Lo que sí mejoró en todos los periodos, también invirtiendo lo mismo y con comisiones dobles, fueron dos cosas sencillas: ajustar cada compra a lo nerviosa que es la moneda (Bitcoin recibe algo más; Solana, menos) y que el resto de monedas no compre mientras Bitcoin esté en caída. En cinco años pasa de +22 % a <strong>+24 % al año</strong>, con la caída máxima del 22 % al 18,5 %; y en 2026, con el mercado a la mitad, habría ganado un 10 %.</p>
+  <p>Y una lección: la testnet de Binance se reinició el 2 de diciembre y se quedó sin histórico de precios. Con pocos datos, el filtro de tendencia se apagaba sin avisar y el bot compró en plena caída (perdió dos céntimos, por suerte). Ahora decide con los precios del Binance de verdad y, si faltan datos, los filtros frenan en vez de apagarse.</p>
+
+  <h2>Lo siguiente</h2>
+  <p>Desde el 14 de diciembre está en la testnet de Binance las 24 horas con 1000 € de prueba y órdenes de verdad, midiendo si se ejecutan al precio que supone el backtest. Después, probar la IA real contra las estrategias clásicas. Y solo si todo cuadra, dinero de verdad. Sin falsas expectativas: el backtest de cinco años multiplica el dinero por algo menos de tres, buena parte gracias a un solo año muy bueno, y la realidad suele salir peor que el pasado.</p>
+  <p>El código está por ahora en un repositorio privado. <em>Proyecto educativo: un resultado pasado no garantiza nada y esto no es asesoramiento financiero ni fiscal.</em></p>
+</article>
+
+<footer>© 2026 Eloy Murillo Granado · Sevilla</footer>
+
+</body>
+</html>
